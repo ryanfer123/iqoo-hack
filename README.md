@@ -33,6 +33,8 @@ The proposed Android app combines a camera, microphone, processing and display o
 
 ## What works today
 
+The classroom simulation mirrors pen strokes in a simulated iQOO view. Choose Check, Graph, Solve, Ask, 3D graph or Pendulum, then scan a scripted example and approve its projection. Recognition and voice questions are simulated. The browser does not request camera or microphone access.
+
 The browser prototype includes four guided quadratic examples, graphing, solution steps, answer checking, a projectile simulator, digital drawing, local saving and PNG export. The maths examples use preset equations. The browser demo works without classroom hardware.
 
 ## What we will build and test first

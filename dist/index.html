@@ -1,6 +1,6 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>SlateWise — An interactive whiteboard for iQOO 16</title>
 <meta name=description content="Explore how one shared iQOO 16 and an existing projector could bring interactive lessons to Indian classrooms. Try maths and physics in your browser.">
-<style>
+<link rel="stylesheet" href="classroom.css"><style>
 @font-face{font-family:D;src:url(DMSans_700Bold.ttf)}@font-face{font-family:I;src:url(Inter_400Regular.ttf)}@font-face{font-family:H;src:url(Caveat_700Bold.ttf)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding:32px}body{--paper:#faf6e9;--ink:#20221d;--edge:#20221d;--panel:#fffcf3;--sun:#ffda53;--mint:#bcedb1;--blue:#bbdef8;--pink:#eedcf9;background:var(--paper);color:var(--ink);margin:0;font:17px/1.55 I,sans-serif}
 body.dark{--paper:#191a18;--ink:#fff8e5;--panel:#252623;--edge:#eee4cd}
@@ -29,7 +29,7 @@ h1{font-size:min(6.25vw,91px)}.hero p{max-width:45ch}.hero{padding-block:clamp(4
 <main><section class="hero wrap"><div><div class=tag>iQOO 16 &nbsp; / &nbsp; Smart Education · India</div>
 <h1>Keep your<br>whiteboard.<br><span>Make it smart.<svg viewBox="0 0 300 24"><path d="M5 18Q136 -4 292 12Q185 9 56 21" stroke="#ff712f" stroke-width="7" stroke-linecap="round" fill="none"/></svg></span></h1>
 <p>What if schools could skip buying a smartboard for every room? SlateWise pairs a shared iQOO 16 with an existing projector so a teacher could show hints and graphs beside handwritten work.</p>
-<div class=actions><a class="btn primary" href="#demo"><svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z" style="fill:currentColor"/></svg>Try the demo</a><a class=btn href="#how">How it works <svg viewBox="0 0 24 24"><path d="M12 4V20M5 13L12 20L19 13"/></svg></a></div></div>
+<div class=actions><a class="btn primary" href="#demo"><svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z" style="fill:currentColor"/></svg>Try the classroom</a><a class=btn href="#how">How it works <svg viewBox="0 0 24 24"><path d="M12 4V20M5 13L12 20L19 13"/></svg></a></div></div>
 <figure class=plate><img src="classroom.webp" width="900" height="900" style="height:auto" alt="Classroom concept showing a phone on a stand and a projector facing a teacher’s whiteboard"><figcaption>One phone for the whole class</figcaption></figure></section>
 <div class=strip><div class=wrap>Real ink <b>✳</b> AI feedback <b>✳</b> 3D graphs <b>✳</b> Live physics</div></div>
 <section class="wrap block" id=why>
@@ -43,7 +43,29 @@ h1{font-size:min(6.25vw,91px)}.hero p{max-width:45ch}.hero{padding-block:clamp(4
 <article class=plate><svg viewBox="0 0 260 150"><rect x="22" y="15" width="209" height="118" rx="7" fill="#fffdf4"/><text x="50" y="80" transform="rotate(-4 50 80)">y = x² − 4</text><g transform="translate(189 91) rotate(38)"><path d="M0 -65H19V0L10 14L0 0Z" fill="#ffda53"/><path d="M0 -50H19M0 0H19M9 14V19"/></g><path d="M48 94Q100 84 151 88"/></svg><h3>01. Write</h3><p>Use an ordinary marker. The phone camera maps the board’s corners and separates your handwriting from the projected image.</p></article>
 <article class=plate><svg viewBox="0 0 260 150"><rect x="14" y="29" width="232" height="62" rx="14" fill="#fffdf4"/><rect x="89" y="37" width="82" height="46" rx="9" fill="#ffda53"/><g style="font-size:21px"><text style="font-size:22px" x="26" y="67">Solve</text><text style="font-size:22px" x="103" y="67">Graph</text><text style="font-size:22px" x="180" y="67">Check</text></g><path d="M139 141L107 112Q100 99 114 103L129 112V80Q130 68 141 80V99Q169 98 181 112V141" fill="#fffdf4"/><path d="M129 17V4M149 21L158 9M109 20L100 10"/></svg><h3>02. Tap</h3><p>Touch Graph with a finger or capped marker. The phone turns the location of that touch into a command. Voice control keeps both hands free.</p></article>
 <article class=plate><svg viewBox="0 0 260 150"><rect x="22" y="15" width="209" height="118" rx="7" fill="#fffdf4"/><path d="M46 81H209M128 27V120"/><path d="M55 29Q128 194 201 29" stroke="#e8581a" stroke-width="5"/><circle cx="84" cy="81" r="5" fill="#ffda53"/><circle cx="172" cy="81" r="5" fill="#ffda53"/><text x="61" y="107" style="font-size:21px">−2</text><text x="175" y="107" style="font-size:21px">2</text></svg><h3>03. Explore</h3><p>Project the curve next to the equation. Ask the class where it crosses the axis, check a student’s steps, or rotate a 3D surface together.</p></article></div></section>
-<section class="wrap block" id=demo>
+<section id="demo" class="wrap block">
+<div class=tag>Interactive simulation · No camera or microphone required</div>
+<h2>See what the class sees.</h2>
+<p class=intro>Choose a lesson. Trace the example or use the sample ink, then scan the board and decide what to project. The phone mirrors your strokes. Recognition and voice replies use scripted examples.</p>
+<div id=studio class=plate>
+<div id=lessons aria-label="Classroom lessons" role=group></div>
+<div class=room>
+<div class=front>
+<div class=viewtitle>Classroom view <button id=wipe>Clear ink</button></div>
+<div class=slate><canvas id=surface width=1440 height=840 aria-label="Draw over the handwriting guide using a finger or mouse"></canvas><div id=beam hidden></div></div>
+<div id=tip></div>
+</div>
+<div class=rig>
+<div class=viewtitle>iQOO 16 <span>Simulated camera</span></div>
+<div class=equipment><div class=handset><canvas id=lens width=720 height=420 aria-label="Simulated live preview of the whiteboard"></canvas><i></i></div>
+<div class=stand></div><div class=projector aria-label="Projector"><i></i></div></div>
+<div id=readout role=status></div>
+</div></div>
+<div class=console><div id=instruction></div><div id=commands></div></div>
+</div>
+<div class=extras><a href="#math">Practise quadratics ↓</a><a href="#physics">Try projectile motion ↓</a><a href="board.html">Freehand board ↗</a></div>
+</section>
+<section class="wrap block" id=math>
 <div class=tag>Guided demo · Runs in your browser</div>
 <h2>Where does the curve cross?</h2>
 <p class=intro>Pick an equation, then use the controls a teacher would see on the board. Try finding both roots before you tap Solve. This example uses preset equations and local calculations.</p>
@@ -92,4 +114,4 @@ function lesson(){
  }
 }
 tabs.forEach(b=>b.onclick=()=>{mode=b.textContent;lesson()});eq.onchange=lesson;lesson()
-</script></body></html>
+</script><script src="classroom.js"></script></body></html>
