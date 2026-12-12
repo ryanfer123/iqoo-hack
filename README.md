@@ -2,7 +2,7 @@
 
 **Team Honey Potato · Smart Education · iQOO 16 · Round 1 idea**
 
-[Try the classroom demo](https://chalkos-iqoo.onrender.com/#demo) · [Launch a basketball](https://chalkos-iqoo.onrender.com/#physics) · [Open the interactive board](https://chalkos-iqoo.onrender.com/board.html)
+[Try the classroom demo](https://slatewise-iqoo.onrender.com/#demo) · [Launch a basketball](https://slatewise-iqoo.onrender.com/#physics) · [Open the interactive board](https://slatewise-iqoo.onrender.com/board.html)
 
 ## Does every classroom need a new smartboard?
 
