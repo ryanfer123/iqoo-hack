@@ -1,16 +1,16 @@
-# ChalkOS · Turn a whiteboard sketch into a live experiment
+# SlateWise · Interactive lessons on the whiteboard schools already own
 
-**Smart Education · iQOO 16 · Round 1 idea**
+**Team Honey Potato · Smart Education · iQOO 16 · Round 1 idea**
 
 [Try the classroom demo](https://chalkos-iqoo.onrender.com/#demo) · [Launch a basketball](https://chalkos-iqoo.onrender.com/#physics) · [Open the interactive board](https://chalkos-iqoo.onrender.com/board.html)
 
-## A question worth stopping class for
+## Does every classroom need a new smartboard?
 
-A teacher draws the path of a basketball. A student asks, “If I throw it higher, will it go farther?”
+Only [30.6% of Indian schools reported a functional smart classroom in 2024–25](https://www.niti.gov.in/sites/default/files/2026-05/School-Education-System-in-India.pdf#page=79). For schools with a projector and whiteboard, SlateWise proposes sharing an iQOO 16 across rooms. The pilot will compare total costs, including hardware and support, with buying dedicated interactive displays.
 
-With a marker, the teacher can sketch another arc. To test the prediction, they usually have to switch to a separate simulation and recreate the example. ChalkOS would let the class run the experiment right where the question came up.
+While a teacher helps one student, classmates can keep repeating the same mistake. A teacher could select a handwritten step, approve the transcription and project a Hindi or English hint beside it. Everyone gets a chance to correct their work without a personal device.
 
-## The classroom experience
+## A physics lesson
 
 1. **Draw.** The teacher draws a launch point and a direction arrow on a whiteboard. The iQOO 16 camera reads the arrow’s angle. The teacher sets the speed.
 2. **Predict.** A student marks where they expect the ball to land. The phone records that position against a projected distance scale.
@@ -37,9 +37,9 @@ The browser prototype includes four guided quadratic examples, graphing, solutio
 
 ## What we will build and test first
 
-Start with a fixed phone, a whiteboard, a projector and a coloured marker. Calibrate the four corners, capture a launch arrow and a predicted landing point, then project the calculated flight. Test marker detection with the projection briefly blanked to keep projected graphics out of the camera capture.
+Start with a fixed phone, a whiteboard, a projector and a coloured marker. Calibrate the four corners, capture a selected algebra step and project a teacher-approved hint beside it. Test marker detection with the projection briefly blanked to keep projected graphics out of the camera capture.
 
-Measure angle error against known drawings, missed selections, projection alignment and time from selection to animation under different classroom lighting. Camera input, projector alignment, voice commands and handwriting AI still require implementation and testing on the iQOO 16.
+Measure transcription accuracy, repeat mistakes, missed selections, projection alignment and time from selection to animation under different classroom lighting. Camera input, projector alignment, voice commands and handwriting AI still require implementation and testing on the iQOO 16.
 
 ## Who benefits?
 

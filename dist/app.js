@@ -97,14 +97,14 @@ button('#zoom','Reset zoom',fit,'100%').id='percent'
 button('#zoom','Zoom in',()=>{zoom=Math.min(3,zoom+.25);transform()})
 button('#zoom','Fit board',fit)
 function modal(title,html){$('dialog h2').textContent=title;$('#content').innerHTML=html;dialog.showModal()}
-$('#setup').onclick=()=>modal('Device setup','<p>Open ChalkOS on your iQOO 16. Use the phone’s screen casting controls with a compatible projector or display receiver.</p><p>Choose Present to hide the controls. Press Escape or tap Exit presentation to return.</p><p>This web demo uses touch or a mouse. Physical marker tracking and camera calibration are still in development.</p>')
+$('#setup').onclick=()=>modal('Device setup','<p>Open SlateWise on your iQOO 16. Use the phone’s screen casting controls with a compatible projector or display receiver.</p><p>Choose Present to hide the controls. Press Escape or tap Exit presentation to return.</p><p>This web demo uses touch or a mouse. Physical marker tracking and camera calibration are still in development.</p>')
 function loadBoard(){document.body.classList.toggle('blank',blank);$('#lesson').innerHTML=(blank?'Blank board':'Projectile motion')+icon('Boards');redo=[];fit();render();draw();save()}
 $('#lesson').onclick=()=>{modal('Boards','<p>Choose a board or save an image of this one.</p>');['Projectile motion','Blank board'].forEach((n,i)=>button('#content',n,()=>{blank=!!i;loadBoard();dialog.close()},n));button('#content','Export PNG',exportBoard,'Export PNG')}
 async function exportBoard(){
  dialog.close();let out=document.createElement('canvas');out.width=1800;out.height=1360;let c=out.getContext('2d');c.fillStyle='white';c.fillRect(0,0,1800,1360)
  if(!blank){let font=await (await fetch('Caveat_700Bold.ttf')).blob(),reader=new FileReader();let data=await new Promise(resolve=>{reader.onload=()=>resolve(reader.result);reader.readAsDataURL(font)})
  let img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1360" viewBox="0 0 900 680"><style>@font-face{font-family:Ink;src:url('+data+')}</style>'+art.innerHTML+'</svg>');await img.decode();c.drawImage(img,0,0)}
- c.drawImage(canvas,0,0);let a=document.createElement('a');a.download='ChalkOS.png';a.href=out.toDataURL();a.click()
+ c.drawImage(canvas,0,0);let a=document.createElement('a');a.download='SlateWise.png';a.href=out.toDataURL();a.click()
 }
 $('#present').onclick=()=>{fit();document.body.classList.add('present');if(!blank&&!running)play.click();document.documentElement.requestFullscreen?.().catch(()=>{})}
 function leave(){document.body.classList.remove('present');stop();if(document.fullscreenElement)document.exitFullscreen()}
